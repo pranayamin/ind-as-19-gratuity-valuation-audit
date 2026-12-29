@@ -41,9 +41,15 @@ summary_df = pd.DataFrame({
     'total_monthly_sal':[df['Monthly Basic Salary (₹)'].sum()],
     'avg_monthly_sal':[df['Monthly Basic Salary (₹)'].mean()]
 })
+with pd.ExcelWriter("Audit_Summary.xlsx", engine="openpyxl") as writer:
+    summary_df.to_excel(writer, sheet_name="Summary", index=False)
+    dupes_df.to_excel(writer, sheet_name="Duplicates", index=False)
+    nulls_df.to_excel(writer, sheet_name="Missing_Values", index=False)
+    errors_df.to_excel(writer, sheet_name="Date_Errors", index=False)
 
 preview = """SELECT * 
 FROM sql_census 
 LIMIT 5;"""
 print(pd.read_sql_query(preview,conn))
+
 conn.close()
